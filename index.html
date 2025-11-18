@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Session Code</title>
+    <!-- ផ្ទុក Tailwind CSS សម្រាប់​ការ​រចនា -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // ការ​កំណត់​រចនា​សម្ព័ន្ធ​សម្រាប់ Tailwind CSS, ដោយ​ប្រើ​ពុម្ពអក្សរ 'Inter'
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- ផ្ទុក jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+    <!-- ផ្ទុក jQuery Form Plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.min.js" integrity="sha256-2Pjr1OlpZMY6qesJM68t2v39t+lMLvxwpa8QlRjJroA=" crossorigin="anonymous"></script>
+</head>
+<body class="font-sans bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- ប្លុក​ធំ​សម្រាប់​ទម្រង់​បែបបទ -->
+    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
+
+        <form action="https://docs.google.com/forms/d/e/1FAIpQLSfgRlu-JmVS2_wIOEc8DQyIb6cVzX0RleIrcaKWfBacS0iaRQ/formResponse"
+              target="_self"
+              id="bootstrapForm"
+              method="POST">
+
+            <!-- ក្បាល​ទម្រង់ -->
+            <fieldset class="mb-6">
+                <h2 class="text-2xl font-bold text-center text-gray-800">Generate Session Code</h2>
+            </fieldset>
+
+            <!-- ផ្នែក​ជ្រើសរើស​វគ្គ​សិក្សា -->
+            <fieldset class="mb-4">
+                <legend for="courseSelect" class="block text-sm font-medium text-gray-700 mb-1">Course:</legend>
+                <div class="form-group">
+                    <select id="courseSelect" 
+                           name="entry.596401521" 
+                           class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                           required>
+                        <option value="" disabled selected>-- Select Course --</option>
+                        <option value="M.1">M.1 ចំណេះដឹង​គណិតវិទ្យា</option>
+                        <option value="M.2">M.2 វិធីសាស្ត្រ​គណិតវិទ្យា​កម្រិត​ទាប</option>
+                        <option value="M.3">M.3 វិធីសាស្ត្រ​គណិតវិទ្យា​កម្រិត​ខ្ពស់</option>
+                        <option value="ICT">ICT បច្ចេកវិទ្យា​ព័ត៌មាន និង​សារ​គមនាគមន៍</option>
+                        <option value="SS">SS ចំណេះដឹង​សិក្សា​សង្គម</option>
+                        <option value="SC">SC ចំណេះដឹង​វិទ្យាសាស្ត្រ</option>
+                        <option value="LA">LA ការ​វាយតម្លៃ​ការសិក្សា</option>
+                        <option value="Pe">Pe គរុកោសល្យ</option>
+                        <option value="Ps">Ps ចិត្ត​វិទ្យា​អប់រំ</option>
+                        <option value="ER">ER ស្រាវជ្រាវ​អប់រំ</option>
+                        <option value="K.1">K.1 ចំណេះដឹង​ភាសាខ្មែរ</option>
+                        <option value="K.2">K.2 វិធីសាស្ត្រ​ភាសាខ្មែរ​កម្រិត​ទាប</option>
+                        <option value="K.3">K.3 វិធីសាស្ត្រ​ភាសាខ្មែរកម្រិត​ខ្ពស់</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- ផ្នែក​លេខកូដ​វគ្គ -->
+            <fieldset class="mb-6">
+                <legend for="sessionCodeInput" class="block text-sm font-medium text-gray-700 mb-1">Session Code:</legend>
+                <div class="form-group">
+                    <input id="sessionCodeInput" 
+                           type="tel" 
+                           name="entry.2103491705" 
+                           class="form-control block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                           required
+                           placeholder="Enter 4-digit code"
+                           inputmode="numeric" 
+                           pattern="[0-9]{4}">
+                </div>
+            </fieldset>
+
+            <!-- ប៊ូតុង​បង្កើត​កូដ (REMOVED) -->
+            <!--
+            <button id="generateButton" 
+                    type="button" 
+                    class="btn btn-primary w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-md shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 cursor-pointer transition duration-200">
+                Generate Code
+            </button>
+            -->
+
+            <!-- ប៊ូតុង Submit ថ្មី -->
+            <input class="btn btn-primary w-full py-2 px-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-md shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 cursor-pointer transition duration-200 mt-4" 
+                   type="submit" 
+                   value="Submit Form">
+            
+            <!-- Hidden fields សម្រាប់ Google Form -->
+            <input type="hidden" name="fvv" value="1">
+            <input type="hidden" name="fbzx" value="2108630711192816524">
+            <input type="hidden" name="pageHistory" value="0">
+        </form>
+    </div>
+
+    <!-- សារ​សម្រាប់​ពេល​ចម្លង​បាន​ជោគជ័យ (RE-ENABLED and MODIFIED) -->
+    <div id="copySuccessMessage" class="hidden fixed top-10 left-1/2 -translate-x-1/2 bg-blue-600 text-white py-3 px-6 rounded-lg shadow-xl z-50 transition-opacity duration-500 ease-out opacity-0">
+        Session Code copied!
+    </div>
+
+    <!-- សារ​សម្រាប់​ពេល​ Submit បាន​ជោគជ័យ (ចម្លង​មក​ពី session_form.html) -->
+    <div id="submitSuccessMessage" class="hidden fixed top-10 left-1/2 -translate-x-1/2 bg-green-600 text-white py-3 px-6 rounded-lg shadow-xl z-50 transition-opacity duration-500 ease-out opacity-0">
+        Form Submitted. Thanks.
+    </div>
+
+    <script>
+        // const generateButton = document.getElementById('generateButton'); // REMOVED
+        const sessionCodeInput = document.getElementById('sessionCodeInput');
+        // const copyButton = document.getElementById('copyButton'); // REMOVED
+        const copySuccessMessage = document.getElementById('copySuccessMessage'); // RE-ENABLED
+
+        // មុខងារ​សម្រាប់​បង្កើត​លេខកូដ (REMOVED)
+        /*
+        generateButton.addEventListener('click', function() {
+            // បង្កើត​លេខ​ចៃដន្យ ៤ ខ្ទង់ (ពី 1000 ដល់ 9999)
+            const randomCode = Math.floor(Math.random() * 9000) + 1000;
+            sessionCodeInput.value = randomCode;
+        });
+        */
+
+        // មុខងារ​សម្រាប់​ចម្លង​កូដ (REMOVED)
+        /*
+        copyButton.addEventListener('click', function() {
+            const codeToCopy = sessionCodeInput.value;
+            if (!codeToCopy) return; // កុំ​ធ្វើ​អ្វី​សោះ បើ​គ្មាន​កូដ
+
+            // ប្រើ clipboard API សម្រាប់​ការ​ចម្លង
+            // ប្រើ document.execCommand សម្រាប់​ភាព​ត្រូវ​គ្នា​ក្នុង iframe
+            try {
+                sessionCodeInput.select(); // ជ្រើសរើស​អត្ថបទ​ក្នុង input
+                document.execCommand('copy'); // ព្យាយាម​ចម្លង
+                
+                // បង្ហាញ​សារ​ជោគជ័យ
+                showCopySuccessMessage();
+
+            } catch (err) {
+                console.error('បរាជ័យ​ក្នុង​ការ​ចម្លង:', err);
+                // អ្នក​អាច​បន្ថែម​សារ​បរាជ័យ​នៅ​ទីនេះ
+            }
+
+            // ដក​ការ​ជ្រើសរើស​ចេញ
+            window.getSelection().removeAllRanges();
+        });
+        */
+
+        /**
+         * បង្ហាញ​សារ​ជោគជ័យ​ពេល​ចម្លង រួច​លាក់​វា​វិញ (RE-ENABLED)
+         */
+        function showCopySuccessMessage() {
+            copySuccessMessage.classList.remove('hidden');
+            setTimeout(() => {
+                copySuccessMessage.classList.add('opacity-100');
+            }, 10);
+
+            // លាក់​សារ​វិញ​ក្រោយ​ពេល ២ វិនាទី
+            setTimeout(() => {
+                copySuccessMessage.classList.remove('opacity-100');
+                setTimeout(() => {
+                    copySuccessMessage.classList.add('hidden');
+                }, 500); // រង់ចាំ​ឲ្យ​ fade-out បញ្ចប់
+            }, 2000); // ពេល​វេលា​បង្ហាញ ២ វិនាទី
+        }
+
+
+        /**
+         * Clamps the input value of a given field to be a 4-digit number.
+         * This function is attached to the 'input' event.
+         * @param {Event} event - The input event.
+         */
+        function enforce4DigitNumeric(event) {
+            // Get the input element
+            const input = event.target;
+            
+            // Get the current value
+            let value = input.value;
+            
+            // 1. Remove any characters that are not digits (0-9)
+            //    We use a regular expression /[^0-9]/g to find all non-digit characters
+            let numericValue = value.replace(/[^0-9]/g, '');
+            
+            // 2. Limit the string to a maximum of 4 characters
+            let clampedValue = numericValue.substring(0, 4);
+            
+            // 3. Set the input's value to this new, cleaned value
+            //    This check prevents the cursor from jumping if the value didn't change
+            if (input.value !== clampedValue) {
+                input.value = clampedValue;
+            }
+        }
+
+        // Add the event listener to the session code input field
+        sessionCodeInput.addEventListener('input', enforce4DigitNumeric);
+
+
+        /**
+         * Copies the session code from the input field to the clipboard.
+         */
+        function copySessionCode() {
+            const codeToCopy = sessionCodeInput.value;
+            if (!codeToCopy) return; // Don't do anything if it's empty
+
+            try {
+                sessionCodeInput.select(); // Select the text
+                document.execCommand('copy'); // Copy
+                
+                // Show success message
+                showCopySuccessMessage();
+
+            } catch (err) {
+                console.error('Failed to copy code:', err);
+            }
+
+            // Deselect
+            window.getSelection().removeAllRanges();
+        }
+
+
+        /**
+         * បង្ហាញ​សារ​ជោគជ័យ​ពេល​ Submit រួច​លាក់​វា​វិញ
+         */
+        function showSubmitSuccessMessage() {
+            const message = document.getElementById('submitSuccessMessage');
+            message.classList.remove('hidden');
+            // ប្រើ timeout ដើម្បី​ឲ្យ​ 'hidden' អាច​ដក​ចេញ​បាន​មុន​ពេល​បន្ថែម opacity
+            setTimeout(() => {
+                message.classList.add('opacity-100');
+            }, 10); // 10ms គឺ​គ្រប់គ្រាន់
+
+            // លាក់​សារ​វិញ​ក្រោយ ៣ វិនាទី
+            setTimeout(() => {
+                message.classList.remove('opacity-100');
+                
+                // ក្រោយ​ពេល fade-out, លាក់​វា និង reset form
+                setTimeout(() => {
+                    message.classList.add('hidden');
+                    document.getElementById('bootstrapForm').reset(); // Reset គ្រប់​ช่อง​ក្នុង​ form
+                }, 500); // រង់ចាំ​ឲ្យ fade-out បញ្ចប់ (500ms)
+            }, 3000); // ពេល​វេលា​បង្ហាញ ៣ វិនាទី
+        }
+
+
+        // រង់ចាំ​ឲ្យ​ document ដំណើរការ (ແບບ jQuery)
+        $(function() {
+            // នេះ​គឺ​ជា​ script ថ្មី​សម្រាប់​ការ​បញ្ជូន​ដោយ AJAX
+            $('#bootstrapForm').submit(function (event) {
+                event.preventDefault();
+
+                // --- NEW STEP: Copy the code on submit ---
+                copySessionCode();
+                // ------------------------------------------
+
+                var extraData = {}
+                $('#bootstrapForm').ajaxSubmit({
+                    data: extraData,
+                    dataType: 'jsonp',  // នេះ​ប្រហែល​មិន​ដំណើរការ​ពិត​ប្រាកដ​ទេ។ វា​គ្រាន់តែ​ប្រើ GET ជំនួស POST ដើម្បី​អនុញ្ញាត cookies ពី domain ផ្សេង​។
+                    error: function () {
+                        // ការ​បញ្ជូន​ form គួរតែ​ជោគជ័យ ប៉ុន្តែ JSONP callback នឹង​បរាជ័យ​ព្រោះ Google Forms
+                        // មិន​គាំទ្រ​វា, ដូច្នេះ​យើង​ដោះស្រាយ​វា​ថា​ជា​ការ​បរាជ័យ (តែ​តាម​ពិត​គឺ​ជោគជ័យ)។
+                        
+                        // ប្តូរ​ពី alert() មក​ប្រើ​សារ​ custom
+                        showSubmitSuccessMessage();
+                        
+                        // អ្នក​ក៏​អាច redirect អ្នក​ប្រើ​ទៅ​កាន់​ទំព័រ thank-you ផ្ទាល់​ខ្លួន​បាន​ដែរ៖
+                        // window.location = 'http://www.mydomain.com/thankyoupage.html'
+                    }
+                })
+            })
+        });
+    </script>
+
+</body>
+</html>
